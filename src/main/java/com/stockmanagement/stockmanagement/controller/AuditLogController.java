@@ -13,7 +13,7 @@ import com.stockmanagement.stockmanagement.repository.AuditLogRepository;
 
 @RestController
 @RequestMapping("/api/audit-logs")
-@Tag(name = "Audit Logs", description = "View system audit logs for tracking changes")
+@Tag(name = "Audit Logs", description = "View system audit logs for tracking changes") 
 @SecurityRequirement(name = "bearerAuth")
 public class AuditLogController {
 
