@@ -143,6 +143,7 @@ pipeline {
                 ]) {
                     sh '''
                         set +x
+                        export KUBECONFIG=/dev/null
 
                         kubectl \
                             --server="$K8S_SERVER" \
