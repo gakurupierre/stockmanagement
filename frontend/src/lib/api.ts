@@ -4,7 +4,7 @@ const BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:8080'
 
 export type HttpMethod = 'GET' | 'POST' | 'PUT' | 'DELETE'
 
-export async function apiFetch<T>(path: string, options: { method?: HttpMethod; body?: any; token?: string } = {}): Promise<T> {
+export async function apiFetch<T>(path: string, options: { method?: HttpMethod; body?: unknown; token?: string } = {}): Promise<T> {
   const { method = 'GET', body } = options
   const store = useAuthStore.getState()
   const token = options.token ?? store.token ?? undefined
@@ -14,7 +14,7 @@ export async function apiFetch<T>(path: string, options: { method?: HttpMethod; 
       'Content-Type': 'application/json',
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
     },
-    body: body ? JSON.stringify(body) : undefined,
+    body: body !== undefined ? JSON.stringify(body) : undefined,
   })
   if (!res.ok) {
     let message = ''
