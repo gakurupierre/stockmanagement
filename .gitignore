@@ -31,3 +31,10 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Local environment files - never commit secrets
+.env
+**/.env
+
+# Keep example configuration templates
+!**/.env.example
