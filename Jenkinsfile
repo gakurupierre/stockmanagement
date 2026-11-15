@@ -12,7 +12,7 @@ pipeline {
         BACKEND_REPO = 'gakuru1010/stockmanagement-backend'
         FRONTEND_REPO = 'gakuru1010/stockmanagement-frontend'
         K8S_SERVER = 'https://127.0.0.1:6443'
-        K8S_CA = '/var/lib/rancher/k3s/server/tls/server-ca.crt'
+        K8S_CA = '/etc/ssl/certs/k3s-server-ca.crt'
         K8S_NAMESPACE = 'stockmanagement'
         CI_NETWORK = "stockmanagement-ci-${BUILD_NUMBER}"
         CI_DB_CONTAINER = "stockmanagement-ci-db-${BUILD_NUMBER}"
